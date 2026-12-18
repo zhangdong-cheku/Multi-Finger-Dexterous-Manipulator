@@ -2,6 +2,14 @@
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/) 风格记录重要变更。
 
+## [v1.3.0] - 2026-12-18
+
+### AISCAD `.scadz` 物理运动仿真与完善方案落地 / AISCAD Physics Simulation & Engineering Upgrade
+- **AISCAD 原生 `.scadz` 与物理仿真 GIF**：为全部参数化 CAD 资产添加 `.scadz` 工程包，并构建多部件刚体物理仿真总装 [`aiscad/Dexterous_Hand_AISCAD_Sim.scadz`](./aiscad/Dexterous_Hand_AISCAD_Sim.scadz)，在 AISCAD Studio 0.2.1 (`Rapier3D`) 实测通过并录制动态仿真 [`aiscad/dexterous_hand_aiscad_sim.gif`](./aiscad/dexterous_hand_aiscad_sim.gif)。
+- 新增跨平台 10 通道 + 五指联动上位机控制面板 [`sdk/hand_gui.py`](./sdk/hand_gui.py)（支持真机串口与无硬件 Dry-Run 预览）及固件-SDK 手势一致性自动校验单测。
+- 新增含远端指节 `mimic` 耦合关节的完整五指模型 [`urdf/dexterous_hand.urdf`](./urdf/dexterous_hand.urdf)（可直接加载至 Isaac Sim / PyBullet / RViz2）。
+- 渲染导出 [`cad_parametric/stl/mg90s_calibration_jig.stl`](./cad_parametric/stl/mg90s_calibration_jig.stl)，并在 CI 中新增 `dexterous_hand_v2.ino` (`esp32s3`) 自动编译。
+
 ## [v1.2.0] - 2026-12-18
 
 ### 深度代码优化、参数化设计与全套工程方案 / Code, Design & Turnkey Solution Upgrade

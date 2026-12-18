@@ -1,13 +1,15 @@
-"""Multi-Finger Dexterous Manipulator — 10-Servo Host Protocol & Gesture SDK."""
+"""Multi-Finger Dexterous Manipulator — 10-Servo Host Protocol & Gesture SDK (v1.3.0)."""
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+import re
+from pathlib import Path
 from typing import Dict, List, Sequence, Tuple
 
 NUM_SERVOS = 10
 SAFE_MIN_DEG = 10.0
 SAFE_MAX_DEG = 170.0
+FINGER_NAMES = ("Thumb", "Index", "Middle", "Ring", "Little")
 
 PRESET_GESTURES: Dict[str, Tuple[float, float, float, float, float]] = {
     "OPEN": (90.0, 90.0, 90.0, 90.0, 90.0),
@@ -59,3 +61,30 @@ def parse_status_line(line: str) -> List[int]:
     if len(parts) != NUM_SERVOS:
         raise ValueError(f"Expected {NUM_SERVOS} status values, got {len(parts)}")
     return parts
+
+
+def parse_firmware_gestures(ino_path: str | Path) -> Dict[str, Tuple[float, float, float, float, float]]:
+    """Extract applyGesture() finger flexion tuples directly from dexterous_hand_v2.ino."""
+    src = Path(ino_path).read_text(encoding="utf-8", errors="replace")
+    gestures: Dict[str, List[float]] = {}
+    block_match = re.search(r"static void applyGesture\([^{]+\{(.*?)\n\}", src, flags=re.S)
+    if not block_match:
+        raise ValueError("applyGesture() not found in firmware")
+    body = block_match.group(1)
+
+    for cond_m in re.finditer(r'if\s*\(([^)]+)\)\s*\{([^}]*)\}', body):
+        cond, stmts = cond_m.group(1), cond_m.group(2)
+        names = re.findall(r'name\s*==\s*"([A-Z0-9_]+)"', cond)
+        vec = [90.0] * 5
+        for loop_m in re.finditer(
+            r"for\s*\(\s*uint8_t\s+f\s*=\s*(\d+)\s*;\s*f\s*<\s*(\d+)[^)]*\)\s*setFingerFlex\(f,\s*([0-9.]+)f?\)",
+            stmts,
+        ):
+            start_f, end_f, val = int(loop_m.group(1)), int(loop_m.group(2)), float(loop_m.group(3))
+            for f_idx in range(start_f, end_f):
+                vec[f_idx] = val
+        for single_m in re.finditer(r"setFingerFlex\((\d+),\s*([0-9.]+)f?\)", stmts):
+            vec[int(single_m.group(1))] = float(single_m.group(2))
+        for nm in names:
+            gestures[nm] = vec
+    return {k: tuple(v) for k, v in gestures.items()}  # type: ignore[misc]

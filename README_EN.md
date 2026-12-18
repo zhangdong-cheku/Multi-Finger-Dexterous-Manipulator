@@ -41,6 +41,29 @@ Driven by **10× MG90S micro servos** and **M2 ball-joint pushrod linkages**, th
 
 ---
 
+<!-- AISCAD_SECTION_START -->
+## ⚡ AISCAD Parametric CAD (`.scadz`) & Physics Simulation (v1.3.0)
+
+> **Required CAD & Simulation Tool**: All parametric CAD assets and multi-body mechanism assemblies in this repository include native **`.scadz`** archives designed to be opened, customized, and simulated in **[AISCAD (v0.2.1+)](https://github.com/zhangdong-cheku/AISCAD)** (verified with Manifold CSG compilation and `Rapier3D` `24`-node rigid-body dynamics).
+
+<p align="center">
+  <img src="./aiscad/dexterous_hand_aiscad_sim.gif" alt="Multi-Finger-Dexterous-Manipulator AISCAD Physics Simulation GIF" width="680"/>
+</p>
+
+| `.scadz` Archive | Type | How to Open & Simulate |
+|---|---|---|
+| **[`aiscad/Dexterous_Hand_AISCAD_Sim.scadz`](./aiscad/Dexterous_Hand_AISCAD_Sim.scadz)** | **⚡ Multi-Body Physics Simulation Assembly** (`assembly` + `sim.rigid`) | Open in **[AISCAD](https://github.com/zhangdong-cheku/AISCAD)** and click **"▶ Start Physics Simulation"** to run live dynamics (see [`aiscad/README.md`](./aiscad/README.md)) |
+| [`aiscad/mg90s_calibration_jig.scadz`](./aiscad/mg90s_calibration_jig.scadz) | Parametric Part/Kit `.scadz` (with `preview.stl`) | Open in AISCAD Customizer & export printable STL |
+| [`cad_parametric/mg90s_calibration_jig.scadz`](./cad_parametric/mg90s_calibration_jig.scadz) | Parametric Part/Kit `.scadz` (with `preview.stl`) | Open in AISCAD Customizer & export printable STL |
+
+### v1.3.0 Engineering Highlights
+- Added cross-platform 10-channel & 5-finger Tkinter control GUI [`sdk/hand_gui.py`](./sdk/hand_gui.py) and automated `pytest` sync verification between firmware `applyGesture()` and `PRESET_GESTURES`.
+- Added 5-finger, 15-joint [`urdf/dexterous_hand.urdf`](./urdf/dexterous_hand.urdf) with distal `<mimic>` joints for Isaac Sim / PyBullet.
+- Exported printable [`cad_parametric/stl/mg90s_calibration_jig.stl`](./cad_parametric/stl/mg90s_calibration_jig.stl) and added `arduino-cli` ESP32-S3 firmware build CI.
+
+---
+<!-- AISCAD_SECTION_END -->
+
 ## Repository Structure
 
 ```text

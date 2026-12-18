@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Multi-Finger Dexterous Manipulator — 5-Finger Tendon/Linkage URDF with Mimic Distal Joints -->
+<robot name="multi_finger_dexterous_hand">
+  <material name="palm_mat"><color rgba="0.20 0.25 0.32 1.0"/></material>
+  <material name="finger_mat"><color rgba="0.12 0.53 0.88 1.0"/></material>
+  <link name="palm_base">
+    <inertial><origin xyz="0 0 0.045"/><mass value="0.320"/><inertia ixx="0.0003" ixy="0" ixz="0" iyy="0.0003" iyz="0" izz="0.0002"/></inertial>
+    <visual><origin xyz="0 0 0.044"/><geometry><box size="0.076 0.028 0.088"/></geometry><material name="palm_mat"/></visual>
+    <collision><origin xyz="0 0 0.044"/><geometry><box size="0.076 0.028 0.088"/></geometry></collision>
+  </link>
+  <link name="thumb_mcp_link">
+    <inertial><origin xyz="0 0 0.018"/><mass value="0.018"/><inertia ixx="1e-5" ixy="0" ixz="0" iyy="1e-5" iyz="0" izz="1e-5"/></inertial>
+    <visual><origin xyz="0 0 0.018"/><geometry><box size="0.013 0.014 0.036"/></geometry><material name="finger_mat"/></visual>
+    <collision><origin xyz="0 0 0.018"/><geometry><box size="0.013 0.014 0.036"/></geometry></collision>
+  </link>
+  <joint name="thumb_mcp_pitch" type="revolute">
+    <origin xyz="-0.036 -0.012 0.035" rpy="0 -0.45 0"/>
+    <parent link="palm_base"/><child link="thumb_mcp_link"/>
+    <axis xyz="1 0 0"/><limit lower="0.0" upper="1.5708" effort="1.8" velocity="4.0"/>
+  </joint>
+  <link name="thumb_pip_link">
+    <inertial><origin xyz="0 0 0.014"/><mass value="0.012"/><inertia ixx="6e-6" ixy="0" ixz="0" iyy="6e-6" iyz="0" izz="6e-6"/></inertial>
+    <visual><origin xyz="0 0 0.014"/><geometry><box size="0.012 0.012 0.028"/></geometry><material name="finger_mat"/></visual>
+    <collision><origin xyz="0 0 0.014"/><geometry><box size="0.012 0.012 0.028"/></geometry></collision>
+  </link>
+  <joint name="thumb_pip_pitch" type="revolute">
+    <origin xyz="0 0 0.036" rpy="0 0 0"/>
+    <parent link="thumb_mcp_link"/><child link="thumb_pip_link"/>
+    <axis xyz="1 0 0"/><limit lower="0.0" upper="1.5708" effort="1.5" velocity="4.0"/>
+  </joint>
+  <link name="thumb_dip_tip">
+    <inertial><origin xyz="0 0 0.011"/><mass value="0.008"/><inertia ixx="4e-6" ixy="0" ixz="0" iyy="4e-6" iyz="0" izz="4e-6"/></inertial>
+    <visual><origin xyz="0 0 0.011"/><geometry><box size="0.011 0.011 0.022"/></geometry><material name="finger_mat"/></visual>
+    <collision><origin xyz="0 0 0.011"/><geometry><box size="0.011 0.011 0.022"/></geometry></collision>
+  </link>
+  <joint name="thumb_dip_mimic" type="revolute">
+    <origin xyz="0 0 0.028" rpy="0 0 0"/>
+    <parent link="thumb_pip_link"/><child link="thumb_dip_tip"/>
+    <axis xyz="1 0 0"/><limit lower="0.0" upper="1.3963" effort="1.0" velocity="4.0"/>
+    <mimic joint="thumb_pip_pitch" multiplier="0.85" offset="0.0"/>
+  </joint>
+  <link name="index_mcp_link">
+    <inertial><origin xyz="0 0 0.018"/><mass value="0.018"/><inertia ixx="1e-5" ixy="0" ixz="0" iyy="1e-5" iyz="0" izz="1e-5"/></inertial>
+    <visual><origin xyz="0 0 0.018"/><geometry><box size="0.013 0.014 0.036"/></geometry><material name="finger_mat"/></visual>
+    <collision><origin xyz="0 0 0.018"/><geometry><box size="0.013 0.014 0.036"/></geometry></collision>
+  </link>
+  <joint name="index_mcp_pitch" type="revolute">
+    <origin xyz="-0.024 0.0 0.088" rpy="0 0 0"/>
+    <parent link="palm_base"/><child link="index_mcp_link"/>
+    <axis xyz="1 0 0"/><limit lower="0.0" upper="1.5708" effort="1.8" velocity="4.0"/>
+  </joint>
+  <link name="index_pip_link">
+    <inertial><origin xyz="0 0 0.014"/><mass value="0.012"/><inertia ixx="6e-6" ixy="0" ixz="0" iyy="6e-6" iyz="0" izz="6e-6"/></inertial>
+    <visual><origin xyz="0 0 0.014"/><geometry><box size="0.012 0.012 0.028"/></geometry><material name="finger_mat"/></visual>
+    <collision><origin xyz="0 0 0.014"/><geometry><box size="0.012 0.012 0.028"/></geometry></collision>
+  </link>
+  <joint name="index_pip_pitch" type="revolute">
+    <origin xyz="0 0 0.036" rpy="0 0 0"/>
+    <parent link="index_mcp_link"/><child link="index_pip_link"/>
+    <axis xyz="1 0 0"/><limit lower="0.0" upper="1.5708" effort="1.5" velocity="4.0"/>
+  </joint>
+  <link name="index_dip_tip">
+    <inertial><origin xyz="0 0 0.011"/><mass value="0.008"/><inertia ixx="4e-6" ixy="0" ixz="0" iyy="4e-6" iyz="0" izz="4e-6"/></inertial>
+    <visual><origin xyz="0 0 0.011"/><geometry><box size="0.011 0.011 0.022"/></geometry><material name="finger_mat"/></visual>
+    <collision><origin xyz="0 0 0.011"/><geometry><box size="0.011 0.011 0.022"/></geometry></collision>
+  </link>
+  <joint name="index_dip_mimic" type="revolute">
+    <origin xyz="0 0 0.028" rpy="0 0 0"/>
+    <parent link="index_pip_link"/><child link="index_dip_tip"/>
+    <axis xyz="1 0 0"/><limit lower="0.0" upper="1.3963" effort="1.0" velocity="4.0"/>
+    <mimic joint="index_pip_pitch" multiplier="0.85" offset="0.0"/>
+  </joint>
+  <link name="middle_mcp_link">
+    <inertial><origin xyz="0 0 0.018"/><mass value="0.018"/><inertia ixx="1e-5" ixy="0" ixz="0" iyy="1e-5" iyz="0" izz="1e-5"/></inertial>
+    <visual><origin xyz="0 0 0.018"/><geometry><box size="0.013 0.014 0.036"/></geometry><material name="finger_mat"/></visual>
+    <collision><origin xyz="0 0 0.018"/><geometry><box size="0.013 0.014 0.036"/></geometry></collision>
+  </link>
+  <joint name="middle_mcp_pitch" type="revolute">
+    <origin xyz="-0.008 0.0 0.092" rpy="0 0 0"/>
+    <parent link="palm_base"/><child link="middle_mcp_link"/>
+    <axis xyz="1 0 0"/><limit lower="0.0" upper="1.5708" effort="1.8" velocity="4.0"/>
+  </joint>
+  <link name="middle_pip_link">
+    <inertial><origin xyz="0 0 0.014"/><mass value="0.012"/><inertia ixx="6e-6" ixy="0" ixz="0" iyy="6e-6" iyz="0" izz="6e-6"/></inertial>
+    <visual><origin xyz="0 0 0.014"/><geometry><box size="0.012 0.012 0.028"/></geometry><material name="finger_mat"/></visual>
+    <collision><origin xyz="0 0 0.014"/><geometry><box size="0.012 0.012 0.028"/></geometry></collision>
+  </link>
+  <joint name="middle_pip_pitch" type="revolute">
+    <origin xyz="0 0 0.036" rpy="0 0 0"/>
+    <parent link="middle_mcp_link"/><child link="middle_pip_link"/>
+    <axis xyz="1 0 0"/><limit lower="0.0" upper="1.5708" effort="1.5" velocity="4.0"/>
+  </joint>
+  <link name="middle_dip_tip">
+    <inertial><origin xyz="0 0 0.011"/><mass value="0.008"/><inertia ixx="4e-6" ixy="0" ixz="0" iyy="4e-6" iyz="0" izz="4e-6"/></inertial>
+    <visual><origin xyz="0 0 0.011"/><geometry><box size="0.011 0.011 0.022"/></geometry><material name="finger_mat"/></visual>
+    <collision><origin xyz="0 0 0.011"/><geometry><box size="0.011 0.011 0.022"/></geometry></collision>
+  </link>
+  <joint name="middle_dip_mimic" type="revolute">
+    <origin xyz="0 0 0.028" rpy="0 0 0"/>
+    <parent link="middle_pip_link"/><child link="middle_dip_tip"/>
+    <axis xyz="1 0 0"/><limit lower="0.0" upper="1.3963" effort="1.0" velocity="4.0"/>
+    <mimic joint="middle_pip_pitch" multiplier="0.85" offset="0.0"/>
+  </joint>
+  <link name="ring_mcp_link">
+    <inertial><origin xyz="0 0 0.018"/><mass value="0.018"/><inertia ixx="1e-5" ixy="0" ixz="0" iyy="1e-5" iyz="0" izz="1e-5"/></inertial>
+    <visual><origin xyz="0 0 0.018"/><geometry><box size="0.013 0.014 0.036"/></geometry><material name="finger_mat"/></visual>
+    <collision><origin xyz="0 0 0.018"/><geometry><box size="0.013 0.014 0.036"/></geometry></collision>
+  </link>
+  <joint name="ring_mcp_pitch" type="revolute">
+    <origin xyz="0.008 0.0 0.089" rpy="0 0 0"/>
+    <parent link="palm_base"/><child link="ring_mcp_link"/>
+    <axis xyz="1 0 0"/><limit lower="0.0" upper="1.5708" effort="1.8" velocity="4.0"/>
+  </joint>
+  <link name="ring_pip_link">
+    <inertial><origin xyz="0 0 0.014"/><mass value="0.012"/><inertia ixx="6e-6" ixy="0" ixz="0" iyy="6e-6" iyz="0" izz="6e-6"/></inertial>
+    <visual><origin xyz="0 0 0.014"/><geometry><box size="0.012 0.012 0.028"/></geometry><material name="finger_mat"/></visual>
+    <collision><origin xyz="0 0 0.014"/><geometry><box size="0.012 0.012 0.028"/></geometry></collision>
+  </link>
+  <joint name="ring_pip_pitch" type="revolute">
+    <origin xyz="0 0 0.036" rpy="0 0 0"/>
+    <parent link="ring_mcp_link"/><child link="ring_pip_link"/>
+    <axis xyz="1 0 0"/><limit lower="0.0" upper="1.5708" effort="1.5" velocity="4.0"/>
+  </joint>
+  <link name="ring_dip_tip">
+    <inertial><origin xyz="0 0 0.011"/><mass value="0.008"/><inertia ixx="4e-6" ixy="0" ixz="0" iyy="4e-6" iyz="0" izz="4e-6"/></inertial>
+    <visual><origin xyz="0 0 0.011"/><geometry><box size="0.011 0.011 0.022"/></geometry><material name="finger_mat"/></visual>
+    <collision><origin xyz="0 0 0.011"/><geometry><box size="0.011 0.011 0.022"/></geometry></collision>
+  </link>
+  <joint name="ring_dip_mimic" type="revolute">
+    <origin xyz="0 0 0.028" rpy="0 0 0"/>
+    <parent link="ring_pip_link"/><child link="ring_dip_tip"/>
+    <axis xyz="1 0 0"/><limit lower="0.0" upper="1.3963" effort="1.0" velocity="4.0"/>
+    <mimic joint="ring_pip_pitch" multiplier="0.85" offset="0.0"/>
+  </joint>
+  <link name="little_mcp_link">
+    <inertial><origin xyz="0 0 0.018"/><mass value="0.018"/><inertia ixx="1e-5" ixy="0" ixz="0" iyy="1e-5" iyz="0" izz="1e-5"/></inertial>
+    <visual><origin xyz="0 0 0.018"/><geometry><box size="0.013 0.014 0.036"/></geometry><material name="finger_mat"/></visual>
+    <collision><origin xyz="0 0 0.018"/><geometry><box size="0.013 0.014 0.036"/></geometry></collision>
+  </link>
+  <joint name="little_mcp_pitch" type="revolute">
+    <origin xyz="0.024 0.0 0.082" rpy="0 0 0"/>
+    <parent link="palm_base"/><child link="little_mcp_link"/>
+    <axis xyz="1 0 0"/><limit lower="0.0" upper="1.5708" effort="1.8" velocity="4.0"/>
+  </joint>
+  <link name="little_pip_link">
+    <inertial><origin xyz="0 0 0.014"/><mass value="0.012"/><inertia ixx="6e-6" ixy="0" ixz="0" iyy="6e-6" iyz="0" izz="6e-6"/></inertial>
+    <visual><origin xyz="0 0 0.014"/><geometry><box size="0.012 0.012 0.028"/></geometry><material name="finger_mat"/></visual>
+    <collision><origin xyz="0 0 0.014"/><geometry><box size="0.012 0.012 0.028"/></geometry></collision>
+  </link>
+  <joint name="little_pip_pitch" type="revolute">
+    <origin xyz="0 0 0.036" rpy="0 0 0"/>
+    <parent link="little_mcp_link"/><child link="little_pip_link"/>
+    <axis xyz="1 0 0"/><limit lower="0.0" upper="1.5708" effort="1.5" velocity="4.0"/>
+  </joint>
+  <link name="little_dip_tip">
+    <inertial><origin xyz="0 0 0.011"/><mass value="0.008"/><inertia ixx="4e-6" ixy="0" ixz="0" iyy="4e-6" iyz="0" izz="4e-6"/></inertial>
+    <visual><origin xyz="0 0 0.011"/><geometry><box size="0.011 0.011 0.022"/></geometry><material name="finger_mat"/></visual>
+    <collision><origin xyz="0 0 0.011"/><geometry><box size="0.011 0.011 0.022"/></geometry></collision>
+  </link>
+  <joint name="little_dip_mimic" type="revolute">
+    <origin xyz="0 0 0.028" rpy="0 0 0"/>
+    <parent link="little_pip_link"/><child link="little_dip_tip"/>
+    <axis xyz="1 0 0"/><limit lower="0.0" upper="1.3963" effort="1.0" velocity="4.0"/>
+    <mimic joint="little_pip_pitch" multiplier="0.85" offset="0.0"/>
+  </joint>
+</robot>

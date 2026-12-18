@@ -1,14 +1,19 @@
 import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
 import pytest
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "sdk"))
+REPO_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO_ROOT / "sdk"))
 from hand_controller import (
+    PRESET_GESTURES,
     build_all_channels_frame,
     build_gesture_frame,
     fingers_to_servo_channels,
+    parse_firmware_gestures,
     parse_status_line,
 )
+from hand_gui import main as gui_main
 
 
 def test_finger_differential_mapping():
@@ -28,3 +33,18 @@ def test_parse_status_line():
     assert len(vals) == 10 and vals[2] == 145
     with pytest.raises(ValueError):
         parse_status_line("ERR:BAD")
+
+
+def test_firmware_and_sdk_gestures_match():
+    ino = REPO_ROOT / "控制代码" / "5.十舵机五指优化固件" / "dexterous_hand_v2" / "dexterous_hand_v2.ino"
+    fw_gestures = parse_firmware_gestures(ino)
+    assert fw_gestures == PRESET_GESTURES
+
+
+def test_headless_gui_and_urdf():
+    assert gui_main(["--headless-check"]) == 0
+    urdf = ET.fromstring((REPO_ROOT / "urdf" / "dexterous_hand.urdf").read_text(encoding="utf-8"))
+    joints = urdf.findall("joint")
+    mimics = urdf.findall(".//mimic")
+    assert len(joints) == 15
+    assert len(mimics) == 5

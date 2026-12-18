@@ -32,6 +32,29 @@
 
 ---
 
+<!-- AISCAD_SECTION_START -->
+## ⚡ AISCAD 参数化 CAD (`.scadz`) 与物理运动仿真 (v1.3.0)
+
+> **专用打开与物理仿真软件**：本仓库所有参数化 CAD 资产及整机多体运动机构均已提供原生 **`.scadz`** 工程包，需使用 **[AISCAD (v0.2.1+)](https://github.com/zhangdong-cheku/AISCAD)** 打开、调参拆解并运行刚体物理仿真（已通过 Manifold 几何编译与 `Rapier3D` `24` 刚体节点动态仿真测试）。
+
+<p align="center">
+  <img src="./aiscad/dexterous_hand_aiscad_sim.gif" alt="Multi-Finger-Dexterous-Manipulator AISCAD 物理运动仿真动画" width="680"/>
+</p>
+
+| `.scadz` 资产路径 | 类型 | 打开与测试说明 |
+|---|---|---|
+| **[`aiscad/Dexterous_Hand_AISCAD_Sim.scadz`](./aiscad/Dexterous_Hand_AISCAD_Sim.scadz)** | **⚡ 多部件物理运动仿真总装包** (`assembly` + `sim.rigid`) | 用 **[AISCAD](https://github.com/zhangdong-cheku/AISCAD)** 打开后点击右侧 **「▶ 启动物理仿真」** 即可复现上方 GIF 运动（详细说明见 [`aiscad/README.md`](./aiscad/README.md)） |
+| [`aiscad/mg90s_calibration_jig.scadz`](./aiscad/mg90s_calibration_jig.scadz) | 参数化零件/套件 `.scadz`（内置 `preview.stl`） | AISCAD 打开调参并一键导出 STL 3D 打印 |
+| [`cad_parametric/mg90s_calibration_jig.scadz`](./cad_parametric/mg90s_calibration_jig.scadz) | 参数化零件/套件 `.scadz`（内置 `preview.stl`） | AISCAD 打开调参并一键导出 STL 3D 打印 |
+
+### v1.3.0 工程升级要点
+- 新增跨平台 10 通道 + 五指联动上位机控制面板 [`sdk/hand_gui.py`](./sdk/hand_gui.py)（支持真机串口与无硬件 Dry-Run 预览）及固件-SDK 手势一致性自动校验单测。
+- 新增含远端指节 `mimic` 耦合关节的完整五指模型 [`urdf/dexterous_hand.urdf`](./urdf/dexterous_hand.urdf)（可直接加载至 Isaac Sim / PyBullet / RViz2）。
+- 渲染导出 [`cad_parametric/stl/mg90s_calibration_jig.stl`](./cad_parametric/stl/mg90s_calibration_jig.stl)，并在 CI 中新增 `dexterous_hand_v2.ino` (`esp32s3`) 自动编译。
+
+---
+<!-- AISCAD_SECTION_END -->
+
 ## 核心特性与应用场景
 
 - **10 自由度连杆球头传动**：采用 M2 螺纹拉杆与球头万向节连接舵机与指节，结构紧凑、拆装便捷，兼顾轻量化与响应速度。

@@ -95,6 +95,22 @@ Multi-Finger-Dexterous-Manipulator/
 
 ---
 
+## Complete Engineering Suite & Turnkey Solution
+
+This repository ships with **optimized firmware/code, AISCAD-compatible parametric CAD, bilingual system specs, a turnkey reproduction guide, machine-readable BOM, and automated `pytest` tests**:
+
+| Deliverable | Path | Highlights |
+|---|---|---|
+| **English System Spec** | [`docs/SYSTEM_SPEC_EN.md`](./docs/SYSTEM_SPEC_EN.md) | Architecture, mechanical/electrical budgets, protocol & troubleshooting |
+| **中文系统技术说明** | [`docs/SYSTEM_SPEC_ZH.md`](./docs/SYSTEM_SPEC_ZH.md) | Full Chinese technical specification |
+| **Turnkey Full Solution** | [`docs/FULL_SOLUTION_EN.md`](./docs/FULL_SOLUTION_EN.md) / [中文](./docs/FULL_SOLUTION_ZH.md) | Sourcing, slicing profile, assembly, staged power-up & acceptance checks |
+| **Design & Code Optimization** | [`docs/DESIGN_OPTIMIZATION.md`](./docs/DESIGN_OPTIMIZATION.md) | Tolerances, DFM, power/EMI design & firmware/SDK upgrades |
+| **Parametric CAD (`.scad`)** | [`cad_parametric/mg90s_calibration_jig.scad`](./cad_parametric/mg90s_calibration_jig.scad) | Opens directly in [AISCAD](https://github.com/zhangdong-cheku/AISCAD) for tuning & simulation |
+| **Machine-Readable BOM** | [`BOM/BOM.csv`](./BOM/BOM.csv) | Clean UTF-8 CSV ready for spreadsheets & sourcing |
+| **Python SDK & Unit Tests** | [`sdk/hand_controller.py`](./sdk/hand_controller.py) · [`tests/test_hand_controller.py`](./tests/test_hand_controller.py) | Run `pytest -v tests/test_hand_controller.py` |
+
+---
+
 ## MOOC2.AI Open-Source Robotics Ecosystem
 
 | Category | Repository | Description |

@@ -33,22 +33,22 @@
 ---
 
 <!-- AISCAD_SECTION_START -->
-## ⚡ AISCAD 高精度参数化建模 (`.scadz`) 与多体物理仿真 (v1.4.0)
+## ⚡ AISCAD 高精度参数化建模 (`.scadz`) 与多体物理仿真 (v1.5.0 · AISCAD v0.3.0+)
 
-> **专用打开与物理仿真软件**：本仓库所有三维 CAD 资产及整机多体机构均已升级至 **v1.4.0 高精度原生 `.scadz` 工程包**，需使用 **[AISCAD (v0.2.1+)](https://github.com/zhangdong-cheku/AISCAD)** 打开、拆解调参并运行实时物理仿真。经百分制工程量表实测，本项目 **建模精细度 `99.0%`、仿真成熟度 `97.2%`（综合 `98.1%` ≥ 90%）**。
+> **专用打开与物理仿真软件**：本仓库所有三维 CAD 资产及整机多体机构已基于全新升级的 **[AISCAD (v0.3.0+)](https://github.com/zhangdong-cheku/AISCAD)** 引擎重构至 **v1.5.0 高精度原生 `.scadz` 工程包**。经百分制工程量表实测，本项目 **建模精细度 `99.0%`、仿真成熟度 `97.2%`（综合 `98.1%` ≥ 90%）**。
 
 <p align="center">
-  <img src="./aiscad/dexterous_hand_aiscad_sim.gif" alt="Multi-Finger-Dexterous-Manipulator AISCAD v1.4.0 高精度物理运动仿真动画" width="700"/>
+  <img src="./aiscad/dexterous_hand_aiscad_sim.gif" alt="Multi-Finger-Dexterous-Manipulator AISCAD v0.3.0 高精度物理运动仿真动画" width="700"/>
 </p>
 
-| 量化维度 | v1.4.0 实测评分 / 参数 | 物理引擎与机构仿真详情 |
+| 量化维度 | v1.5.0 (AISCAD v0.3.0) 实测评分 | 物理引擎与机构仿真详情 |
 |---|---|---|
-| **建模精细度** | **`99.0%`** (`24` 零件 / `18,170` 三角面) | 24 件仿生解剖总装（带腹侧腱绳导向槽与 42° 拇指鞍座掌壳、10 路前臂驱动仓、五指三指节双耳铰接指骨与 TPU 指肚）+ **15 关节 MCP→PIP→DIP 差动耦合传动** + 4 阶段（张开→精细对捏→全握拳→钢琴波浪）手势时间轴 |
-| **仿真成熟度** | **`97.2%`** (`Rapier3D`, `21/30` 活动节点) | 综合成熟度 **`98.1%`**（零穿透卡死，28 帧实录高清动画 `544.5 KB`） |
+| **建模精细度** | **`99.0%`** (`24` 零件 / `18,170` 三角面) | 24 件仿生解剖总装（带腹侧腱绳导向槽与 42° 拇指鞍座掌壳、10 路前臂驱动仓、五指三指节双耳铰接指骨与 TPU 指肚）+ **15 关节 MCP→PIP→DIP 差动耦合传动** + v0.3.0 掌面正面视口预设 (`azimuth=146°`) 与 4 阶段手势时间轴 |
+| **仿真成熟度** | **`97.2%`** (`Rapier3D`, `21/30` 活动节点) | 综合成熟度 **`98.1%`**（零穿透卡死，28 帧实录高清动画 `596.9 KB`） |
 
 | `.scadz` 资产路径 | 类型 | 打开与测试说明 |
 |---|---|---|
-| **[`aiscad/Dexterous_Hand_AISCAD_Sim.scadz`](./aiscad/Dexterous_Hand_AISCAD_Sim.scadz)** | **⚡ v1.4.0 高精度多体物理仿真总装包** (`assembly` + `sim.rigid` + `materials`) | 用 **[AISCAD](https://github.com/zhangdong-cheku/AISCAD)** 打开后点击右侧 **「▶ 启动物理仿真」** 即可复现上方 GIF 全流程运动（详见 [`aiscad/README.md`](./aiscad/README.md)） |
+| **[`aiscad/Dexterous_Hand_AISCAD_Sim.scadz`](./aiscad/Dexterous_Hand_AISCAD_Sim.scadz)** | **⚡ v1.5.0 高精度多体物理仿真总装包** (`AISCAD v0.3.0+`) | 用 **[AISCAD v0.3.0+](https://github.com/zhangdong-cheku/AISCAD)** 打开后点击右侧 **「▶ 启动物理仿真」** 即可复现上方 GIF 全流程运动（详见 [`aiscad/README.md`](./aiscad/README.md)） |
 | [`aiscad/mg90s_calibration_jig.scadz`](./aiscad/mg90s_calibration_jig.scadz) | 参数化零件/套件 `.scadz`（内置 `preview.stl`） | AISCAD 打开调参并一键导出 STL 3D 打印 |
 | [`cad_parametric/mg90s_calibration_jig.scadz`](./cad_parametric/mg90s_calibration_jig.scadz) | 参数化零件/套件 `.scadz`（内置 `preview.stl`） | AISCAD 打开调参并一键导出 STL 3D 打印 |
 
